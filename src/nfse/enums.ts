@@ -287,6 +287,8 @@ export enum ModoPrestacao {
   ConsumoNoBrasil = '2',
   PresencaComercialExterior = '3',
   MovimentoTemporarioPF = '4',
+  /** Só no leiaute `nt009-r1`: consumo concomitante no território nacional e no exterior. */
+  ConsumoConcomitante = '5',
 }
 
 export enum VinculoPrestacao {

@@ -198,6 +198,23 @@ describe('parseNfseXml — phase 4 service variants (synthetic)', () => {
     expect(serv.comExt?.vServMoeda).toBe(1000);
   });
 
+  it('parses comExt of the nt009-r1 layout (nFatura, vFatura, nDUIMP, nDUE, nContCambio)', () => {
+    const xml = injectIntoServ(
+      '<comExt><mdPrestacao>5</mdPrestacao><vincPrest>0</vincPrest><tpMoeda>220</tpMoeda><nFatura>123</nFatura><vFatura>1000.50</vFatura><mecAFComexP>01</mecAFComexP><mecAFComexT>01</mecAFComexT><movTempBens>3</movTempBens><nDUIMP>123456789012345</nDUIMP><nDUE>12345678901234</nDUE><mdic>1</mdic><nContCambio>987</nContCambio></comExt>',
+    );
+    const c = parseNfseXml(xml).infNFSe.DPS.infDPS.serv.comExt;
+    expect(c).toMatchObject({
+      mdPrestacao: '5',
+      tpMoeda: '220',
+      nFatura: '123',
+      vFatura: 1000.5,
+      nDUIMP: '123456789012345',
+      nDUE: '12345678901234',
+      nContCambio: '987',
+    });
+    expect(c?.vServMoeda).toBeUndefined();
+  });
+
   it('parses obra service variant with cObra identification', () => {
     const xml = injectIntoServ('<obra><cObra>123456789012</cObra></obra>');
     const parsed = parseNfseXml(xml);
@@ -428,5 +445,64 @@ describe('parseNfseXml — error surfaces', () => {
     expect(() => parseNfseXml('<NFSe versao="1.01"><infNFSe Id="x"/></NFSe>')).toThrow(
       InvalidXmlError,
     );
+  });
+});
+
+describe('parseNfseXml — NT 009 release 1 layout (synthetic)', () => {
+  const base = readFileSync(SAMPLE_PATH, 'utf-8');
+  const ibscbsDps =
+    '<IBSCBS><cIndOp>040101</cIndOp><indDest>0</indDest><valores><trib><CST>000</CST><cClassTrib>000001</cClassTrib><gIBSCBS><cCredPres>01</cCredPres></gIBSCBS></trib></valores></IBSCBS>';
+
+  // Move finNFSe/xDescServ/vAjusteBC/IBSCBS into the new positions inside the captured DPS.
+  const nt009 = base
+    .replace('<cLocEmi>', '<finNFSe>0</finNFSe><cLocEmi>')
+    .replace(
+      /(<cServ>.*?)(<xDescServ>.*?<\/xDescServ>)(.*?<\/cServ>)/s,
+      (_m, a: string, x: string, c: string) => `${a}${c.replace('</cServ>', '')}${x}</cServ>`,
+    )
+    .replace('<trib>', '<vAjusteBC><vAjusteBCISSQN>10</vAjusteBCISSQN></vAjusteBC><trib>')
+    .replace('</valores></infDPS>', `</valores>${ibscbsDps}</infDPS>`);
+  const nfse = parseNfseXml(nt009);
+  const inf = nfse.infNFSe.DPS.infDPS;
+
+  it('reads finNFSe from infDPS into IBSCBS', () => {
+    expect(inf.IBSCBS?.finNFSe).toBe('0');
+  });
+
+  it('reads CST and cClassTrib placed directly under trib, keeping gIBSCBS extras', () => {
+    expect(inf.IBSCBS?.valores.trib.gIBSCBS).toEqual({
+      CST: '000',
+      cClassTrib: '000001',
+      cCredPres: '01',
+    });
+  });
+
+  it('maps vAjusteBC back to vDedRed', () => {
+    expect(inf.valores.vDedRed).toEqual({ vDR: 10 });
+  });
+
+  it('accepts xDescServ at the end of cServ', () => {
+    expect(inf.serv.cServ.xDescServ).toContain('Pagamento de mensalidade plano');
+  });
+
+  it('reads indDest and dest from infDPS into IBSCBS (XSD 20261124)', () => {
+    const moved = parseNfseXml(
+      nt009
+        .replace('<indDest>0</indDest>', '')
+        .replace(
+          '</prest>',
+          '</prest><indDest>1</indDest><dest><NIF>N1</NIF><xNome>D</xNome></dest>',
+        ),
+    );
+    const ibscbs = moved.infNFSe.DPS.infDPS.IBSCBS;
+    expect(ibscbs?.indDest).toBe('1');
+    expect(ibscbs?.dest?.xNome).toBe('D');
+  });
+
+  it('reads vCalcAjusteBCISSQN into vCalcDR on the NFS-e values', () => {
+    const swapped = parseNfseXml(
+      nt009.replace('<vLiq>', '<vCalcAjusteBCISSQN>10</vCalcAjusteBCISSQN><vLiq>'),
+    );
+    expect(swapped.infNFSe.valores.vCalcDR).toBe(10);
   });
 });
