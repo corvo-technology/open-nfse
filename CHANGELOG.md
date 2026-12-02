@@ -11,10 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **`nt009-r1` segue o bundle XSD 20261124 da Produção Restrita** (`schemas/1.01-prodrest-20261124/`, Sefin 1.6.0). `indDest` (obrigatório) e `dest` saem de `IBSCBS` e passam a `infDPS`, logo após `toma`; sem eles a Sefin rejeita com E1235 ("has invalid child element 'serv' ... expected: 'indDest'"), inclusive em DPS de MEI/Simples sem o grupo IBSCBS (`indDest` = `0` por padrão). O parser lê `indDest`/`dest` de `infDPS` ou de `IBSCBS`. O grupo `comExt` mudou no novo bundle (nFatura/vFatura, nDUIMP, nDUE) e ainda não é suportado no `nt009-r1`.
+- **`nt009-r1` segue o bundle XSD 20261124 da Produção Restrita** (`schemas/1.01-prodrest-20261124/`, Sefin 1.6.0). `indDest` (obrigatório) e `dest` saem de `IBSCBS` e passam a `infDPS`, logo após `toma`; sem eles a Sefin rejeita com E1235 ("has invalid child element 'serv' ... expected: 'indDest'"), inclusive em DPS de MEI/Simples sem o grupo IBSCBS (`indDest` = `0` por padrão). O parser lê `indDest`/`dest` de `infDPS` ou de `IBSCBS`. 
 
 ### Added
 
+- **`comExt` (comércio exterior) no `nt009-r1`**, seguindo `TCComExterior` do bundle 20261124: `vServMoeda` sai, entram `nFatura`/`vFatura` (logo após `tpMoeda`), `nDUIMP`/`nDUE` (no lugar de `nDI`/`nRE`) e `nContCambio` (depois de `mdic`). `ModoPrestacao.ConsumoConcomitante` (`'5'`). O parser lê os dois formatos. Campos de um leiaute usados no outro lançam erro claro. Sem esse grupo a Sefin rejeita com E0330 toda NFS-e com tomador no exterior.
 - **`layout: 'v1.01' | 'nt009-r1'`** em `buildDpsXml`, `validateDpsXml`, `EmitOptions` (`emitirDpsPronta`, `emitir`, `emitirEmLote`, `substituir`) e `NfseClientConfig.dpsLayout`. O `'nt009-r1'` serializa a DPS no novo leiaute e valida contra o bundle `schemas/1.01-prodrest-20261020/`:
   - `finNFSe` sobe de `IBSCBS` para `infDPS` (logo após `tpEmit`/`cMotivoEmisTI`);
   - `CST` e `cClassTrib` ficam direto em `IBSCBS/valores/trib`; `gIBSCBS` só existe com `cCredPres`, `gTribRegular` ou `gDif`;

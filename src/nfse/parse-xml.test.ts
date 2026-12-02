@@ -198,6 +198,23 @@ describe('parseNfseXml — phase 4 service variants (synthetic)', () => {
     expect(serv.comExt?.vServMoeda).toBe(1000);
   });
 
+  it('parses comExt of the nt009-r1 layout (nFatura, vFatura, nDUIMP, nDUE, nContCambio)', () => {
+    const xml = injectIntoServ(
+      '<comExt><mdPrestacao>5</mdPrestacao><vincPrest>0</vincPrest><tpMoeda>220</tpMoeda><nFatura>123</nFatura><vFatura>1000.50</vFatura><mecAFComexP>01</mecAFComexP><mecAFComexT>01</mecAFComexT><movTempBens>3</movTempBens><nDUIMP>123456789012345</nDUIMP><nDUE>12345678901234</nDUE><mdic>1</mdic><nContCambio>987</nContCambio></comExt>',
+    );
+    const c = parseNfseXml(xml).infNFSe.DPS.infDPS.serv.comExt;
+    expect(c).toMatchObject({
+      mdPrestacao: '5',
+      tpMoeda: '220',
+      nFatura: '123',
+      vFatura: 1000.5,
+      nDUIMP: '123456789012345',
+      nDUE: '12345678901234',
+      nContCambio: '987',
+    });
+    expect(c?.vServMoeda).toBeUndefined();
+  });
+
   it('parses obra service variant with cObra identification', () => {
     const xml = injectIntoServ('<obra><cObra>123456789012</cObra></obra>');
     const parsed = parseNfseXml(xml);

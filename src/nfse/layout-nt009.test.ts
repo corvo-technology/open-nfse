@@ -153,4 +153,59 @@ describe('layout nt009-r1 (NT 009 release 1)', () => {
     const res = await validateDpsXml(xml, { layout: 'nt009-r1', throwOnInvalid: false });
     expect(res.valid).toBe(false);
   });
+
+  describe('comExt (comércio exterior)', () => {
+    const comExt = {
+      mdPrestacao: '1' as never,
+      vincPrest: '0' as never,
+      tpMoeda: '220',
+      nFatura: '2026001',
+      vFatura: 1500.5,
+      mecAFComexP: '01' as never,
+      mecAFComexT: '01' as never,
+      movTempBens: '1' as never,
+      nDUIMP: '123456789012345',
+      nDUE: '12345678901234',
+      mdic: '0' as never,
+      nContCambio: '555',
+    };
+    const withComExt = (c: object) =>
+      dps({
+        serv: {
+          locPrest: { cLocPrestacao: '2111300' },
+          cServ: { cTribNac: '250101', cNBS: '123456789', xDescServ: 'Serviço de teste' },
+          comExt: c as never,
+        },
+      });
+
+    it('emits the full comExt in XSD order and validates against the 20261124 XSD', async () => {
+      const xml = buildDpsXml(withComExt(comExt), nt009);
+      expect(xml).toContain(
+        '<comExt><mdPrestacao>1</mdPrestacao><vincPrest>0</vincPrest><tpMoeda>220</tpMoeda><nFatura>2026001</nFatura><vFatura>1500.50</vFatura><mecAFComexP>01</mecAFComexP><mecAFComexT>01</mecAFComexT><movTempBens>1</movTempBens><nDUIMP>123456789012345</nDUIMP><nDUE>12345678901234</nDUE><mdic>0</mdic><nContCambio>555</nContCambio></comExt>',
+      );
+      await expect(validateDpsXml(xml, { layout: 'nt009-r1' })).resolves.toBeUndefined();
+    });
+
+    it('validates the minimal comExt (only required fields)', async () => {
+      const { nFatura, vFatura, nDUIMP, nDUE, nContCambio, ...minimal } = comExt;
+      const xml = buildDpsXml(withComExt(minimal), nt009);
+      await expect(validateDpsXml(xml, { layout: 'nt009-r1' })).resolves.toBeUndefined();
+    });
+
+    it('rejects fields that only exist in the v1.01 layout', () => {
+      const { nFatura, vFatura, nDUIMP, nDUE, nContCambio, ...base } = comExt;
+      expect(() => buildDpsXml(withComExt({ ...base, vServMoeda: 10 }), nt009)).toThrow(
+        /vServMoeda/,
+      );
+      expect(() => buildDpsXml(withComExt({ ...base, nDI: '1' }), nt009)).toThrow(/nDI/);
+    });
+
+    it('keeps v1.01 working and rejects nt009-only fields there', async () => {
+      const { nFatura, vFatura, nDUIMP, nDUE, nContCambio, ...base } = comExt;
+      const ok = buildDpsXml(withComExt({ ...base, tpMoeda: '220', vServMoeda: 10, nDI: 'x' }));
+      expect(ok).toContain('<vServMoeda>10</vServMoeda>');
+      expect(() => buildDpsXml(withComExt(comExt))).toThrow(/nFatura/);
+      expect(() => buildDpsXml(withComExt(base))).toThrow(/vServMoeda/);
+    });
+  });
 });

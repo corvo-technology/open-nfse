@@ -361,13 +361,18 @@ function parseComExterior(node) {
         mdPrestacao: requireText(node, 'mdPrestacao'),
         vincPrest: requireText(node, 'vincPrest'),
         tpMoeda: requireText(node, 'tpMoeda'),
-        vServMoeda: coerceNumber(requireText(node, 'vServMoeda')),
+        ...optionalAssign('vServMoeda', optionalNumber(node, 'vServMoeda')),
+        ...optionalAssign('nFatura', optionalText(node, 'nFatura')),
+        ...optionalAssign('vFatura', optionalNumber(node, 'vFatura')),
         mecAFComexP: requireText(node, 'mecAFComexP'),
         mecAFComexT: requireText(node, 'mecAFComexT'),
         movTempBens: requireText(node, 'movTempBens'),
         ...optionalAssign('nDI', optionalText(node, 'nDI')),
         ...optionalAssign('nRE', optionalText(node, 'nRE')),
+        ...optionalAssign('nDUIMP', optionalText(node, 'nDUIMP')),
+        ...optionalAssign('nDUE', optionalText(node, 'nDUE')),
         mdic: requireText(node, 'mdic'),
+        ...optionalAssign('nContCambio', optionalText(node, 'nContCambio')),
     };
 }
 function parseAtvEvento(node) {

@@ -162,13 +162,26 @@ export interface ComExterior {
   readonly mdPrestacao: ModoPrestacao;
   readonly vincPrest: VinculoPrestacao;
   readonly tpMoeda: string;
-  readonly vServMoeda: number;
+  /** Só no leiaute `v1.01`. No `nt009-r1` o campo não existe (use `vFatura`). */
+  readonly vServMoeda?: number;
+  /** Só no `nt009-r1`: número da fatura/documento que comprova a transação (`TSNumFatura`, 1 a 20 dígitos). */
+  readonly nFatura?: string;
+  /** Só no `nt009-r1`: valor da fatura na moeda de `tpMoeda`. */
+  readonly vFatura?: number;
   readonly mecAFComexP: MecanismoApoioComExPrestador;
   readonly mecAFComexT: MecanismoApoioComExTomador;
   readonly movTempBens: MovimentacaoTemporariaBens;
+  /** Só no leiaute `v1.01`. No `nt009-r1` vira `nDUIMP`. */
   readonly nDI?: string;
+  /** Só no leiaute `v1.01`. No `nt009-r1` vira `nDUE`. */
   readonly nRE?: string;
+  /** Só no `nt009-r1`: número da DUIMP (15 caracteres). */
+  readonly nDUIMP?: string;
+  /** Só no `nt009-r1`: número da DU-E (14 caracteres). */
+  readonly nDUE?: string;
   readonly mdic: EnvioMDIC;
+  /** Só no `nt009-r1`: contrato de câmbio ou documento do pagamento (`TSNumContCambio`, 1 a 20 dígitos). */
+  readonly nContCambio?: string;
 }
 
 export type AtvEventoIdentificacao =

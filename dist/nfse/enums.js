@@ -288,6 +288,8 @@ export var ModoPrestacao;
     ModoPrestacao["ConsumoNoBrasil"] = "2";
     ModoPrestacao["PresencaComercialExterior"] = "3";
     ModoPrestacao["MovimentoTemporarioPF"] = "4";
+    /** Só no leiaute `nt009-r1`: consumo concomitante no território nacional e no exterior. */
+    ModoPrestacao["ConsumoConcomitante"] = "5";
 })(ModoPrestacao || (ModoPrestacao = {}));
 export var VinculoPrestacao;
 (function (VinculoPrestacao) {

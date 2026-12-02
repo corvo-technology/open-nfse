@@ -268,15 +268,14 @@ function buildCServ(c: CServ, layout: DpsLayout): object {
 }
 
 function buildComExteriorFor(c: ComExterior, layout: DpsLayout): object {
-  if (layout === 'nt009-r1') {
-    throw new Error(
-      "layout 'nt009-r1': o grupo comExt foi reestruturado (vServMoeda → nFatura/vFatura, nDI → nDUIMP, nRE → nDUE) e ainda não é suportado",
-    );
-  }
-  return buildComExterior(c);
+  return layout === 'nt009-r1' ? buildComExteriorNt009(c) : buildComExterior(c);
 }
 
 function buildComExterior(c: ComExterior): object {
+  rejectFields(c, ['nFatura', 'vFatura', 'nDUIMP', 'nDUE', 'nContCambio'], 'v1.01');
+  if (c.vServMoeda === undefined) {
+    throw new Error("comExt: 'vServMoeda' é obrigatório no leiaute v1.01");
+  }
   return {
     mdPrestacao: c.mdPrestacao,
     vincPrest: c.vincPrest,
@@ -289,6 +288,36 @@ function buildComExterior(c: ComExterior): object {
     ...onlyDefined('nRE', c.nRE),
     mdic: c.mdic,
   };
+}
+
+/** `TCComExterior` do bundle 20261124: sem vServMoeda/nDI/nRE; com nFatura, vFatura, nDUIMP, nDUE e nContCambio. */
+function buildComExteriorNt009(c: ComExterior): object {
+  rejectFields(c, ['vServMoeda', 'nDI', 'nRE'], 'nt009-r1');
+  return {
+    mdPrestacao: c.mdPrestacao,
+    vincPrest: c.vincPrest,
+    tpMoeda: c.tpMoeda,
+    ...onlyDefined('nFatura', c.nFatura),
+    ...(c.vFatura === undefined ? {} : { vFatura: formatDecimal(c.vFatura) }),
+    mecAFComexP: c.mecAFComexP,
+    mecAFComexT: c.mecAFComexT,
+    movTempBens: c.movTempBens,
+    ...onlyDefined('nDUIMP', c.nDUIMP),
+    ...onlyDefined('nDUE', c.nDUE),
+    mdic: c.mdic,
+    ...onlyDefined('nContCambio', c.nContCambio),
+  };
+}
+
+function rejectFields(
+  c: ComExterior,
+  fields: readonly (keyof ComExterior)[],
+  layout: string,
+): void {
+  const present = fields.filter((f) => c[f] !== undefined);
+  if (present.length > 0) {
+    throw new Error(`comExt: ${present.join(', ')} não existe(m) no leiaute ${layout}`);
+  }
 }
 
 function buildInfoObra(o: InfoObra): object {

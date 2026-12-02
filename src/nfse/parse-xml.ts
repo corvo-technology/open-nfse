@@ -537,13 +537,18 @@ function parseComExterior(node: XmlObject): ComExterior {
     mdPrestacao: requireText(node, 'mdPrestacao') as ModoPrestacao,
     vincPrest: requireText(node, 'vincPrest') as VinculoPrestacao,
     tpMoeda: requireText(node, 'tpMoeda'),
-    vServMoeda: coerceNumber(requireText(node, 'vServMoeda')),
+    ...optionalAssign('vServMoeda', optionalNumber(node, 'vServMoeda')),
+    ...optionalAssign('nFatura', optionalText(node, 'nFatura')),
+    ...optionalAssign('vFatura', optionalNumber(node, 'vFatura')),
     mecAFComexP: requireText(node, 'mecAFComexP') as MecanismoApoioComExPrestador,
     mecAFComexT: requireText(node, 'mecAFComexT') as MecanismoApoioComExTomador,
     movTempBens: requireText(node, 'movTempBens') as MovimentacaoTemporariaBens,
     ...optionalAssign('nDI', optionalText(node, 'nDI')),
     ...optionalAssign('nRE', optionalText(node, 'nRE')),
+    ...optionalAssign('nDUIMP', optionalText(node, 'nDUIMP')),
+    ...optionalAssign('nDUE', optionalText(node, 'nDUE')),
     mdic: requireText(node, 'mdic') as EnvioMDIC,
+    ...optionalAssign('nContCambio', optionalText(node, 'nContCambio')),
   };
 }
 

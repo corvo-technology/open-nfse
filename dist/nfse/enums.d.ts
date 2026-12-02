@@ -258,7 +258,9 @@ export declare enum ModoPrestacao {
     Transfronteirico = "1",
     ConsumoNoBrasil = "2",
     PresencaComercialExterior = "3",
-    MovimentoTemporarioPF = "4"
+    MovimentoTemporarioPF = "4",
+    /** Só no leiaute `nt009-r1`: consumo concomitante no território nacional e no exterior. */
+    ConsumoConcomitante = "5"
 }
 export declare enum VinculoPrestacao {
     SemVinculo = "0",
