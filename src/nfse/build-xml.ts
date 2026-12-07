@@ -63,7 +63,7 @@ import type {
 } from './domain.js';
 
 import { FinalidadeNFSe, IndicadorDestinatario } from './enums.js';
-import { DEFAULT_DPS_LAYOUT, type DpsLayout } from './layout.js';
+import { DEFAULT_DPS_LAYOUT, DPS_VERSAO_BY_LAYOUT, type DpsLayout } from './layout.js';
 
 const NFSE_NS = 'http://www.sped.fazenda.gov.br/nfse';
 const DSIG_NS = 'http://www.w3.org/2000/09/xmldsig#';
@@ -87,11 +87,12 @@ const xmlBuilder = new XMLBuilder({
  * DPS branch. Element order and namespace declarations follow RTC v1.01.
  */
 export function buildDpsXml(dps: DPS, options?: BuildDpsXmlOptions): string {
+  const layout = options?.layout ?? DEFAULT_DPS_LAYOUT;
   const root = {
     DPS: {
       [`${ATTR_PREFIX}xmlns`]: NFSE_NS,
-      [`${ATTR_PREFIX}versao`]: dps.versao,
-      infDPS: buildInfDPS(dps.infDPS, options?.layout ?? DEFAULT_DPS_LAYOUT),
+      [`${ATTR_PREFIX}versao`]: layout === 'v1.01' ? dps.versao : DPS_VERSAO_BY_LAYOUT[layout],
+      infDPS: buildInfDPS(dps.infDPS, layout),
       ...onlyDefined('Signature', dps.signature ? buildSignature(dps.signature) : undefined),
     },
   };

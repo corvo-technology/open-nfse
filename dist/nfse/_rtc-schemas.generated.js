@@ -9928,12 +9928,12 @@ export const RTC_NT009_R1_SCHEMAS = [
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.sped.fazenda.gov.br/nfse" xmlns="http://www.sped.fazenda.gov.br/nfse" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:simpleType name="TVerNFSe">
     <xs:annotation>
-      <xs:documentation>Tipo Versão da NF-e - 1.00|1.01</xs:documentation>
+      <xs:documentation>Tipo Versão da NF-e - 1.00|1.01|1.02 (ampliado pela open-nfse; provisório até a Receita publicar o pacote oficial)</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:maxLength value="4"/>
       <xs:whiteSpace value="preserve"/>
-      <xs:pattern value="1\\.00|1\\.01"/>
+      <xs:pattern value="1\\.00|1\\.01|1\\.02"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSString">

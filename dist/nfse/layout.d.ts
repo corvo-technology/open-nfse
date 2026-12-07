@@ -7,4 +7,9 @@
  */
 export type DpsLayout = 'v1.01' | 'nt009-r1';
 export declare const DEFAULT_DPS_LAYOUT: DpsLayout;
+/**
+ * Atributo `versao` da DPS por leiaute. A Produção Restrita (Sefin 1.8.0, desde 07/12/2026 15:34)
+ * recusa `1.01` com E1235 (TVerNFSe); o `nt009-r1` emite `1.02`. O `v1.01` (produção) segue em `1.01`.
+ */
+export declare const DPS_VERSAO_BY_LAYOUT: Readonly<Record<DpsLayout, string>>;
 //# sourceMappingURL=layout.d.ts.map
