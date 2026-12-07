@@ -47,6 +47,29 @@ function dps(overrides: Partial<InfDPS> = {}): DPS {
 const nt009 = { layout: 'nt009-r1' } as const;
 
 describe('layout nt009-r1 (NT 009 release 1)', () => {
+  it('emits versao="1.02" in nt009-r1 (Sefin 1.8.0 rejects 1.01 with E1235) and validates', async () => {
+    const xml = buildDpsXml(dps(), nt009);
+    expect(xml).toMatch(/<DPS [^>]*versao="1\.02"/);
+    const result = await validateDpsXml(xml, { ...nt009, throwOnInvalid: false });
+    expect(result.violations).toEqual([]);
+  });
+
+  it('keeps versao="1.01" in the v1.01 layout (production) and validates', async () => {
+    const { IBSCBS: _ibscbs, ...legacy } = dps().infDPS;
+    for (const options of [undefined, { layout: 'v1.01' as const }]) {
+      const xml = buildDpsXml({ versao: '1.01', infDPS: legacy }, options);
+      expect(xml).toMatch(/<DPS [^>]*versao="1\.01"/);
+      const result = await validateDpsXml(xml, { ...options, throwOnInvalid: false });
+      expect(result.violations).toEqual([]);
+    }
+  });
+
+  it('rejects versao="1.02" against the v1.01 bundle', async () => {
+    const xml = buildDpsXml(dps(), nt009);
+    const result = await validateDpsXml(xml, { layout: 'v1.01', throwOnInvalid: false });
+    expect(result.valid).toBe(false);
+  });
+
   it('still emits the required finNFSe when there is no IBSCBS group (MEI / Simples Nacional)', async () => {
     const { IBSCBS: _ibscbs, ...withoutIbsCbs } = dps().infDPS;
     const xml = buildDpsXml({ versao: '1.01', infDPS: withoutIbsCbs }, nt009);

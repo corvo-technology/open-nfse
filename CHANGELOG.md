@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`nt009-r1` emite `versao="1.02"` na DPS** (Produção Restrita em SefinNacional 1.8.0 desde 07/12/2026 15:34 recusa `versao="1.01"` com E1235, TVerNFSe). O leiaute `v1.01` (produção) segue em `1.01`, sem mudança. O bundle do `nt009-r1` passa a ser `schemas/1.02-prodrest-20261207/`: **cópia do 20261124 com apenas `TVerNFSe` ampliado para aceitar `1.02`**. É provisório: a Receita ainda não publicou o pacote XSD oficial da 1.02; quando sair, substituir o bundle e revisar eventuais mudanças de leiaute. Eventos (`pedRegEvento`, `evento`) seguem em `1.01` (sem evidência pública de mudança; o XSD derivado aceita ambos).
 - **`nt009-r1` segue o bundle XSD 20261124 da Produção Restrita** (`schemas/1.01-prodrest-20261124/`, Sefin 1.6.0). `indDest` (obrigatório) e `dest` saem de `IBSCBS` e passam a `infDPS`, logo após `toma`; sem eles a Sefin rejeita com E1235 ("has invalid child element 'serv' ... expected: 'indDest'"), inclusive em DPS de MEI/Simples sem o grupo IBSCBS (`indDest` = `0` por padrão). O parser lê `indDest`/`dest` de `infDPS` ou de `IBSCBS`. 
 
 ### Added
