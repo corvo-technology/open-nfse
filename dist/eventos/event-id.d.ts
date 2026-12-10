@@ -1,10 +1,8 @@
 import { ValidationError } from '../errors/validation.js';
 /**
- * Per Anexo II do SEFIN_ADN v1.01-20260122: `PRE` + chave(50) + tipoEvento(6)
- * = 59 chars. Pattern TSIdPedRegEvt (bundle RTC v1.01-20260727, CNPJ
- * alfanumérico): `PRE[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})[0-9]{33}` — na chave,
- * posições 1–8 = cMun+ambGer, 9 = tpInsc (1=CPF, 2=CNPJ), 10–23 = inscrição
- * federal (alfanumérica quando CNPJ), 24–50 numéricas.
+ * Per Anexo II do SEFIN_ADN: `PRE` + chave(50) + tipoEvento(6) = 59 chars.
+ * A chave pode seguir o formato RTC v1.01 ou NT 009 v1.02 (Série DPS + código
+ * aleatório alfanumérico de quatro posições).
  *
  * **Mudança breaking vs RTC v1.01 original**: o `nPedRegEvento` (3 dígitos)
  * foi removido tanto da composição do `Id` quanto do corpo de `infPedReg`.

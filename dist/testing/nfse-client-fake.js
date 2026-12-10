@@ -9,8 +9,8 @@ import { buildDpsId } from '../nfse/dps-id.js';
 import { FakeState } from './fake-state.js';
 import { FakeSeed } from './seed.js';
 import { synthChaveAcesso, synthNfse } from './synth.js';
-// Espelham TSChaveNFSe e TSIdDPS do bundle RTC v1.01-20260727 (CNPJ alfanumérico).
-const REGEX_CHAVE = /^[0-9]{6}[0-9A-Z]{14}[0-9]{30}$/;
+// Aceita o formato fake legado e as chaves nacionais RTC v1.01 / NT 009 v1.02.
+const REGEX_CHAVE = /^(?:[0-9]{6}[0-9A-Z]{14}[0-9]{30}|[0-9]{8}(?:1[0-9]{14}|2[0-9A-Z]{14})(?:[0-9]{27}|[0-9]{22}[0-9A-Z]{4}[0-9]))$/;
 const REGEX_ID_DPS = /^DPS[0-9]{7}(?:1[0-9]{14}|2[0-9A-Z]{14})[0-9]{20}$/;
 /**
  * Dublê em memória do `NfseClient` para testes de consumidores. Expõe a mesma

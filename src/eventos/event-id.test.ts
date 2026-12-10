@@ -34,6 +34,14 @@ describe('buildEventoPedidoId', () => {
     expect(id).toBe(`PRE${chaveAlnum}101101`);
   });
 
+  it('accepts the NT 009 v1.02 four-character alphanumeric random code', () => {
+    // The new key keeps 50 characters and replaces the 9-digit random field
+    // with DPS series (5) + random code (4 alphanumeric) before the check digit.
+    const chaveNt009 = `${CHAVE.slice(0, 45)}A${CHAVE.slice(46)}`;
+    const id = buildEventoPedidoId({ chaveAcesso: chaveNt009, tipoEvento: '101101' });
+    expect(id).toBe(`PRE${chaveNt009}101101`);
+  });
+
   it.each([
     ['', 'empty'],
     ['abc', 'non-numeric'],

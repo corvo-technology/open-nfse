@@ -456,6 +456,19 @@ describe('signPedRegEventoXml + buildCancelamentoXml wiring', () => {
     await expect(validatePedRegEventoXml(signed)).resolves.toBeUndefined();
   });
 
+  it('validates an NT 009 v1.02 cancellation with an alphanumeric key', async () => {
+    const chaveNt009 = `${CHAVE_ORIGINAL.slice(0, 45)}A${CHAVE_ORIGINAL.slice(46)}`;
+    const cert = selfSignedCert();
+    const xml = buildCancelamentoXml({
+      chaveAcesso: chaveNt009,
+      autor: { CNPJ: '00574753000100' },
+      cMotivo: JustificativaCancelamento.ErroEmissao,
+      xMotivo: 'Valor incorreto',
+    });
+    const signed = signPedRegEventoXml(xml, cert);
+    await expect(validatePedRegEventoXml(signed, { layout: 'nt009-r1' })).resolves.toBeUndefined();
+  });
+
   it('signed substituição (105102) validates against pedRegEvento XSD', async () => {
     const cert = selfSignedCert();
     const xml = buildSubstituicaoXml({

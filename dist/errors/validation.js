@@ -46,7 +46,7 @@ export class InvalidCepError extends ValidationError {
 export class InvalidChaveAcessoError extends ValidationError {
     value;
     constructor(value, options) {
-        super(`Chave de acesso inválida: "${value}". Deve conter 50 caracteres no pattern TSChaveNFSe (numérica; CNPJ alfanumérico permitido nas posições 7-20).`, options);
+        super(`Chave de acesso inválida: "${value}". Deve conter 50 caracteres no formato nacional (RTC v1.01 ou NT 009 v1.02).`, options);
         this.value = value;
     }
 }

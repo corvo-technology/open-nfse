@@ -9965,7 +9965,7 @@ export const RTC_NT009_R1_SCHEMAS: readonly RtcSchemaFile[] = [
     <xs:annotation>
       <xs:documentation>
         Informar o identificador precedido do literal "NFS". A regra de formação do identificador de 53 posições da NFS-e é:
-        "NFS" + Cód.Mun.(7) + Amb.Ger.(1) + Tipo de Inscrição Federal(1) + Inscrição Federal(14) + No.NFS-e(13) + AnoMes Emis.(4) + Cód.Num.(9) + DV(1)
+        "NFS" + Cód.Mun.(7) + Amb.Ger.(1) + Tipo de Inscrição Federal(1) + Inscrição Federal(14) + No.NFS-e(13) + AnoMes Emis.(4) + Série DPS(5) + Cód. Aleat.(4) + DV(1)
       </xs:documentation>
       <xs:appinfo>
         A adoção do CNPJ alfanumérico não demanda ajustes na regra de cálculo do dígito verificador (DV) do "id" da NFS-e, uma vez que o algoritmo atualmente empregado, baseado no módulo 11, permanece plenamente aplicável.
@@ -9975,7 +9975,7 @@ export const RTC_NT009_R1_SCHEMAS: readonly RtcSchemaFile[] = [
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
       <xs:maxLength value="53"/>
-      <xs:pattern value="NFS[0-9]{9}[0-9A-Z]{14}[0-9]{27}"/>
+      <xs:pattern value="NFS[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{27}|[0-9]{22}[0-9A-Z]{4}[0-9])"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSIdDPS">
@@ -10140,7 +10140,7 @@ export const RTC_NT009_R1_SCHEMAS: readonly RtcSchemaFile[] = [
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
       <xs:maxLength value="50"/>
-      <xs:pattern value="[0-9]{6}([0-9A-Z]{14})[0-9]{30}"/>
+      <xs:pattern value="[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{27}|[0-9]{22}[0-9A-Z]{4}[0-9])"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSChaveNFe">
@@ -11497,7 +11497,7 @@ export const RTC_NT009_R1_SCHEMAS: readonly RtcSchemaFile[] = [
       <xs:restriction base="xs:string">
         <xs:whiteSpace value="preserve"/>
         <xs:maxLength value="59"/>
-        <xs:pattern value="PRE[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})[0-9]{33}"/>
+        <xs:pattern value="PRE[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{33}|[0-9]{22}[0-9A-Z]{4}[0-9]{7})"/>
       </xs:restriction>
     </xs:simpleType>
   <xs:simpleType name="TSIdEvento">
@@ -11509,7 +11509,7 @@ export const RTC_NT009_R1_SCHEMAS: readonly RtcSchemaFile[] = [
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
       <xs:maxLength value="62"/>
-      <xs:pattern value="EVT[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})[0-9]{36}"/>
+      <xs:pattern value="EVT[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{36}|[0-9]{22}[0-9A-Z]{4}[0-9]{10})"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSCodigoEventoNFSe">
@@ -11534,7 +11534,7 @@ export const RTC_NT009_R1_SCHEMAS: readonly RtcSchemaFile[] = [
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
-      <xs:pattern value="[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})[0-9]{33}"/>
+      <xs:pattern value="[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{33}|[0-9]{22}[0-9A-Z]{4}[0-9]{7})"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSNumDFe">

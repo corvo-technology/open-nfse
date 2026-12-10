@@ -52,7 +52,7 @@ export class InvalidChaveAcessoError extends ValidationError {
     options?: { cause?: unknown },
   ) {
     super(
-      `Chave de acesso inválida: "${value}". Deve conter 50 caracteres no pattern TSChaveNFSe (numérica; CNPJ alfanumérico permitido nas posições 7-20).`,
+      `Chave de acesso inválida: "${value}". Deve conter 50 caracteres no formato nacional (RTC v1.01 ou NT 009 v1.02).`,
       options,
     );
   }

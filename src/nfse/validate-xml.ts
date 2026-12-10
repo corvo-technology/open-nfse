@@ -70,6 +70,10 @@ export async function validatePedRegEventoXml(
 ): Promise<undefined>;
 export async function validatePedRegEventoXml(
   xml: string,
+  options: ValidateDpsXmlOptions & { throwOnInvalid?: true },
+): Promise<undefined>;
+export async function validatePedRegEventoXml(
+  xml: string,
   options?: ValidateDpsXmlOptions,
 ): Promise<ValidateDpsXmlResult | undefined> {
   return validateAgainst(xml, PED_REG_EVENTO_SCHEMA_FILE, 'pedRegEvento.xml', options);
