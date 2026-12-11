@@ -46,6 +46,7 @@ import {
 } from './nfse/fetch-dps-status.js';
 import { DEFAULT_DPS_LAYOUT, type DpsLayout } from './nfse/layout.js';
 import type { NfseQueryResult } from './nfse/types.js';
+import { divergenciaDeLeiauteDaDps } from './nfse/versao-dps-guardada.js';
 import {
   createInMemoryParametrosCache,
   type ParametrosCache,
@@ -67,7 +68,7 @@ import type {
   ConsultaRetencoesResult,
 } from './parametros-municipais/types.js';
 import { createDefaultRetryPolicy, makeSafePolicy, type RetryPolicy } from './retry/policy.js';
-import { isPendingEmission, type RetryStore } from './retry/store.js';
+import { isPendingEmission, type PendingEmission, type RetryStore } from './retry/store.js';
 import { defaultIsTransient } from './retry/transient.js';
 
 export type ReplayItem =
@@ -78,7 +79,20 @@ export type ReplayItem =
       readonly emission: NfseEmitResult;
     }
   | { readonly id: string; readonly status: 'still_pending'; readonly error: Error }
-  | { readonly id: string; readonly status: 'failed_permanent'; readonly error: Error };
+  | { readonly id: string; readonly status: 'failed_permanent'; readonly error: Error }
+  | {
+      /**
+       * `PENDING_LAYOUT_MISMATCH`: a DPS guardada foi assinada num leiaute diferente do vigente do
+       * cliente (virada para o `nt009-r1`). O XML NÃO foi reenviado e a entrada segue no store.
+       * O chamador deve remontar a DPS (mesmo `Id`/`nDPS`) no leiaute vigente, consultar a Sefin
+       * pelo `Id` antes de reenviar e sobrescrever o pendente (`store.save`) ou descartá-lo.
+       */
+      readonly id: string;
+      readonly status: 'layout_mismatch';
+      readonly pending: PendingEmission;
+      readonly versaoGuardada: string;
+      readonly versaoVigente: string;
+    };
 
 function dropInternal(r: EventoResult & { xmlAssinado: string }): EventoResult {
   const { xmlAssinado: _drop, ...rest } = r;
@@ -489,6 +503,31 @@ export class NfseClient {
       }
       try {
         if (isPendingEmission(entry)) {
+          // A DPS guardada vale só no leiaute em que foi montada. Se o leiaute vigente mudou
+          // (virada para o nt009-r1), não reenvia: a estrutura difere e só o chamador tem os dados.
+          const divergencia = divergenciaDeLeiauteDaDps(
+            entry.xmlAssinado,
+            this.dpsLayout ?? DEFAULT_DPS_LAYOUT,
+          );
+          if (divergencia) {
+            this.logger.warn(
+              'DPS pendente assinada em outro leiaute — não reenviada; remonte a DPS no leiaute vigente.',
+              {
+                id: entry.id,
+                idDps: entry.idDps,
+                versaoGuardada: divergencia.guardada,
+                versaoVigente: divergencia.vigente,
+              },
+            );
+            results.push({
+              id: entry.id,
+              status: 'layout_mismatch',
+              pending: entry,
+              versaoGuardada: divergencia.guardada,
+              versaoVigente: divergencia.vigente,
+            });
+            continue;
+          }
           // Re-POST direto em /nfse — SEFIN deduplica via infDPS.Id
           const r = await replayEmission(state.sefin, entry.xmlAssinado);
           await store.delete(entry.id);
