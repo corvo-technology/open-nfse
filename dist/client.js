@@ -16,6 +16,7 @@ import { emitDpsPronta as emitDpsProntaInternal, emitMany as emitManyInternal, e
 import { fetchByChave as fetchByChaveInternal } from './nfse/fetch-by-chave.js';
 import { existsDpsStatus as existsDpsStatusInternal, fetchDpsStatus as fetchDpsStatusInternal, } from './nfse/fetch-dps-status.js';
 import { DEFAULT_DPS_LAYOUT } from './nfse/layout.js';
+import { divergenciaDeLeiauteDaDps } from './nfse/versao-dps-guardada.js';
 import { createInMemoryParametrosCache, } from './parametros-municipais/cache.js';
 import { fetchAliquota, fetchBeneficio, fetchConvenio, fetchHistoricoAliquotas, fetchRegimesEspeciais, fetchRetencoes, } from './parametros-municipais/fetch.js';
 import { createDefaultRetryPolicy, makeSafePolicy } from './retry/policy.js';
@@ -292,6 +293,25 @@ export class NfseClient {
             }
             try {
                 if (isPendingEmission(entry)) {
+                    // A DPS guardada vale só no leiaute em que foi montada. Se o leiaute vigente mudou
+                    // (virada para o nt009-r1), não reenvia: a estrutura difere e só o chamador tem os dados.
+                    const divergencia = divergenciaDeLeiauteDaDps(entry.xmlAssinado, this.dpsLayout ?? DEFAULT_DPS_LAYOUT);
+                    if (divergencia) {
+                        this.logger.warn('DPS pendente assinada em outro leiaute — não reenviada; remonte a DPS no leiaute vigente.', {
+                            id: entry.id,
+                            idDps: entry.idDps,
+                            versaoGuardada: divergencia.guardada,
+                            versaoVigente: divergencia.vigente,
+                        });
+                        results.push({
+                            id: entry.id,
+                            status: 'layout_mismatch',
+                            pending: entry,
+                            versaoGuardada: divergencia.guardada,
+                            versaoVigente: divergencia.vigente,
+                        });
+                        continue;
+                    }
                     // Re-POST direto em /nfse — SEFIN deduplica via infDPS.Id
                     const r = await replayEmission(state.sefin, entry.xmlAssinado);
                     await store.delete(entry.id);
