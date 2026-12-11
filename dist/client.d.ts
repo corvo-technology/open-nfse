@@ -12,7 +12,7 @@ import type { DPS, NFSe } from './nfse/domain.js';
 import type { DpsCounter } from './nfse/dps-counter.js';
 import { type DpsDryRunResult, type EmitirParams, type EmitirResult, type EmitLoteOptions, type EmitLoteResult, type EmitOptions, type NfseEmitResult } from './nfse/emit.js';
 import { type DpsStatusResult } from './nfse/fetch-dps-status.js';
-import type { DpsLayout } from './nfse/layout.js';
+import { type DpsLayout } from './nfse/layout.js';
 import type { NfseQueryResult } from './nfse/types.js';
 import { type ParametrosCache } from './parametros-municipais/cache.js';
 import { type ConsultaOptions } from './parametros-municipais/fetch.js';

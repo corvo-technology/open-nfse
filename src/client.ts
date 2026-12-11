@@ -19,6 +19,7 @@ import {
 } from './eventos/cancelar.js';
 import type { EventoResult } from './eventos/post-evento.js';
 import { postEvento } from './eventos/post-evento.js';
+import { ajustarEventoAoLeiaute } from './eventos/relayout-evento.js';
 import { signPedRegEventoXml } from './eventos/sign-event.js';
 import { HttpClient } from './http/client.js';
 import { type Logger, noopLogger } from './logging.js';
@@ -43,7 +44,7 @@ import {
   existsDpsStatus as existsDpsStatusInternal,
   fetchDpsStatus as fetchDpsStatusInternal,
 } from './nfse/fetch-dps-status.js';
-import type { DpsLayout } from './nfse/layout.js';
+import { DEFAULT_DPS_LAYOUT, type DpsLayout } from './nfse/layout.js';
 import type { NfseQueryResult } from './nfse/types.js';
 import {
   createInMemoryParametrosCache,
@@ -528,6 +529,13 @@ export class NfseClient {
               );
             }
           }
+          // O XML guardado carrega a `versao` do leiaute da época; se o leiaute vigente mudou
+          // (virada para o nt009-r1), reassina na versão vigente antes de reenviar.
+          xmlToPost = ajustarEventoAoLeiaute(
+            xmlToPost,
+            this.dpsLayout ?? DEFAULT_DPS_LAYOUT,
+            state.certificate,
+          );
           const r = await postEvento(state.sefin, state.certificate, entry.chaveNfse, xmlToPost, {
             xmlJaAssinado: true,
           });

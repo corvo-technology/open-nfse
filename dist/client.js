@@ -8,12 +8,14 @@ import { OpenNfseError } from './errors/base.js';
 import { NetworkError, ServerError, TimeoutError } from './errors/http.js';
 import { cancelar as cancelarInternal, substituir as substituirInternal, } from './eventos/cancelar.js';
 import { postEvento } from './eventos/post-evento.js';
+import { ajustarEventoAoLeiaute } from './eventos/relayout-evento.js';
 import { signPedRegEventoXml } from './eventos/sign-event.js';
 import { HttpClient } from './http/client.js';
 import { noopLogger } from './logging.js';
 import { emitDpsPronta as emitDpsProntaInternal, emitMany as emitManyInternal, emitSeguro, replayEmission, } from './nfse/emit.js';
 import { fetchByChave as fetchByChaveInternal } from './nfse/fetch-by-chave.js';
 import { existsDpsStatus as existsDpsStatusInternal, fetchDpsStatus as fetchDpsStatusInternal, } from './nfse/fetch-dps-status.js';
+import { DEFAULT_DPS_LAYOUT } from './nfse/layout.js';
 import { createInMemoryParametrosCache, } from './parametros-municipais/cache.js';
 import { fetchAliquota, fetchBeneficio, fetchConvenio, fetchHistoricoAliquotas, fetchRegimesEspeciais, fetchRetencoes, } from './parametros-municipais/fetch.js';
 import { createDefaultRetryPolicy, makeSafePolicy } from './retry/policy.js';
@@ -326,6 +328,9 @@ export class NfseClient {
                             });
                         }
                     }
+                    // O XML guardado carrega a `versao` do leiaute da época; se o leiaute vigente mudou
+                    // (virada para o nt009-r1), reassina na versão vigente antes de reenviar.
+                    xmlToPost = ajustarEventoAoLeiaute(xmlToPost, this.dpsLayout ?? DEFAULT_DPS_LAYOUT, state.certificate);
                     const r = await postEvento(state.sefin, state.certificate, entry.chaveNfse, xmlToPost, {
                         xmlJaAssinado: true,
                     });
