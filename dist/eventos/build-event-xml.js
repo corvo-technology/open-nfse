@@ -2,12 +2,12 @@
 // `Builder` do .d.ts não existe em runtime).
 import XMLBuilder from 'fast-xml-builder';
 import { RuleViolationError } from '../errors/validation.js';
+import { DEFAULT_DPS_LAYOUT, EVENTO_VERSAO_BY_LAYOUT } from '../nfse/layout.js';
 import { DEFAULT_VER_APLIC } from '../version.js';
 import { ATTR_PREFIX } from '../xml/parser.js';
 import { buildEventoPedidoId } from './event-id.js';
 const NFSE_NS = 'http://www.sped.fazenda.gov.br/nfse';
 const DEFAULT_TP_AMB = '2';
-const VERSAO_EVENTO = '1.01';
 const TIPO_CANCELAMENTO = '101101';
 const TIPO_CANCELAMENTO_SUBSTITUICAO = '105102';
 const xmlBuilder = new XMLBuilder({
@@ -70,7 +70,7 @@ function renderPedRegEvento(Id, params, detEvento, options) {
     const root = {
         pedRegEvento: {
             [`${ATTR_PREFIX}xmlns`]: NFSE_NS,
-            [`${ATTR_PREFIX}versao`]: VERSAO_EVENTO,
+            [`${ATTR_PREFIX}versao`]: EVENTO_VERSAO_BY_LAYOUT[options?.layout ?? DEFAULT_DPS_LAYOUT],
             infPedReg: {
                 [`${ATTR_PREFIX}Id`]: Id,
                 tpAmb: params.tpAmb ?? DEFAULT_TP_AMB,

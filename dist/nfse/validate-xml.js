@@ -1,21 +1,21 @@
 import { XsdValidationError } from '../errors/validation.js';
 import { RTC_NT009_R1_SCHEMAS, RTC_V1_01_SCHEMAS, } from './_rtc-schemas.generated.js';
-import { DEFAULT_DPS_LAYOUT } from './layout.js';
-const DPS_SCHEMA_FILE = 'DPS_v1.01.xsd';
-const PED_REG_EVENTO_SCHEMA_FILE = 'pedRegEvento_v1.01.xsd';
-const EVENTO_SCHEMA_FILE = 'evento_v1.01.xsd';
+import { DEFAULT_DPS_LAYOUT, DPS_VERSAO_BY_LAYOUT } from './layout.js';
+// Os arquivos do pacote oficial v1.02 se chamam `*_v1.02.xsd`; os do v1.01, `*_v1.01.xsd`.
+const schemaFile = (base, layout) => `${base}_v${DPS_VERSAO_BY_LAYOUT[layout]}.xsd`;
 export async function validateDpsXml(xml, options) {
-    return validateAgainst(xml, DPS_SCHEMA_FILE, 'dps.xml', options);
+    return validateAgainst(xml, 'DPS', 'dps.xml', options);
 }
 export async function validatePedRegEventoXml(xml, options) {
-    return validateAgainst(xml, PED_REG_EVENTO_SCHEMA_FILE, 'pedRegEvento.xml', options);
+    return validateAgainst(xml, 'pedRegEvento', 'pedRegEvento.xml', options);
 }
 export async function validateEventoXml(xml, options) {
-    return validateAgainst(xml, EVENTO_SCHEMA_FILE, 'evento.xml', options);
+    return validateAgainst(xml, 'evento', 'evento.xml', options);
 }
-async function validateAgainst(xml, mainSchemaFile, xmlLabel, options) {
+async function validateAgainst(xml, mainSchema, xmlLabel, options) {
     const throwOnInvalid = options?.throwOnInvalid ?? true;
-    const result = await runValidation(xml, mainSchemaFile, xmlLabel, options?.layout);
+    const layout = options?.layout ?? DEFAULT_DPS_LAYOUT;
+    const result = await runValidation(xml, schemaFile(mainSchema, layout), xmlLabel, layout);
     if (result.valid) {
         return throwOnInvalid ? undefined : result;
     }
@@ -24,7 +24,7 @@ async function validateAgainst(xml, mainSchemaFile, xmlLabel, options) {
     }
     return result;
 }
-async function runValidation(xml, mainSchemaFile, xmlLabel, layout = DEFAULT_DPS_LAYOUT) {
+async function runValidation(xml, mainSchemaFile, xmlLabel, layout) {
     const { validateXML } = await import('xmllint-wasm');
     const schemas = layout === 'nt009-r1' ? RTC_NT009_R1_SCHEMAS : RTC_V1_01_SCHEMAS;
     const main = schemas.find((s) => s.fileName === mainSchemaFile);

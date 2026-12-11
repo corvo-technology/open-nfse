@@ -213,8 +213,10 @@ export class NfseClient {
     async cancelar(params) {
         const state = await this.ensureState();
         const retryStore = params.retryStore ?? this.retryStore;
+        const layout = params.layout ?? this.dpsLayout;
         const merged = {
             ...params,
+            ...(layout !== undefined ? { layout } : {}),
             ...(retryStore ? { retryStore } : {}),
         };
         return cancelarInternal(state.sefin, state.certificate, this.retryPolicy, merged);

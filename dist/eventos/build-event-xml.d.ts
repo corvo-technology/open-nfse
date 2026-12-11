@@ -1,6 +1,12 @@
 import type { AmbienteGeradorEvento, JustificativaCancelamento, JustificativaSubstituicao, TipoAmbienteDps } from '../nfse/enums.js';
+import { type DpsLayout } from '../nfse/layout.js';
 export interface BuildEventoXmlOptions {
     readonly includeXmlDeclaration?: boolean;
+    /**
+     * Leiaute do evento. Define o atributo `versao` do `pedRegEvento`: `'v1.01'` (default,
+     * produção até 01/01/2027) emite `1.01`; `'nt009-r1'` emite `1.02` (XSD oficial v1.02).
+     */
+    readonly layout?: DpsLayout;
 }
 /** Identificação do autor do evento — CNPJ ou CPF (discriminated union). */
 export type AutorEvento = {
