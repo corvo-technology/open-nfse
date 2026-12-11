@@ -42,8 +42,18 @@ describe('buildEventoPedidoId', () => {
     expect(id).toBe(`PRE${chaveNt009}101101`);
   });
 
+  // Chave real gerada pela Sefin na Produção Restrita (11/12/2026, leiaute 1.02).
+  it('accepts the key issued by Sefin Produção Restrita with letters at the end', () => {
+    const chave = '3534708226146948700014000000000071652612000019EOS8';
+    expect(buildEventoPedidoId({ chaveAcesso: chave, tipoEvento: '101101' })).toBe(
+      `PRE${chave}101101`,
+    );
+  });
+
   it.each([
     ['', 'empty'],
+    ['3534708226146948700014000000000071652612000A19EOS8', 'letra fora das posições 46-49'],
+    ['3534708226146948700014000000000071652612000019EOSA', 'letra no dígito verificador'],
     ['abc', 'non-numeric'],
     ['1'.repeat(49), '49 digits'],
     ['1'.repeat(51), '51 digits'],

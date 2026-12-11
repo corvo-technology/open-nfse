@@ -469,6 +469,33 @@ describe('signPedRegEventoXml + buildCancelamentoXml wiring', () => {
     await expect(validatePedRegEventoXml(signed, { layout: 'nt009-r1' })).resolves.toBeUndefined();
   });
 
+  it('validates cancellation and substitution with the real Produção Restrita key (letters at the end)', async () => {
+    const chave = '3534708226146948700014000000000071652612000019EOS8';
+    const cert = selfSignedCert();
+    const canc = signPedRegEventoXml(
+      buildCancelamentoXml({
+        chaveAcesso: chave,
+        autor: { CNPJ: '00574753000100' },
+        cMotivo: JustificativaCancelamento.ErroEmissao,
+        xMotivo: 'Valor incorreto',
+      }),
+      cert,
+    );
+    expect(canc).toContain(`<Reference URI="#PRE${chave}101101">`);
+    await expect(validatePedRegEventoXml(canc, { layout: 'nt009-r1' })).resolves.toBeUndefined();
+    const subst = signPedRegEventoXml(
+      buildSubstituicaoXml({
+        chaveOriginal: CHAVE_ORIGINAL,
+        chaveSubstituta: chave,
+        autor: { CNPJ: '00574753000100' },
+        cMotivo: JustificativaSubstituicao.Outros,
+        xMotivo: 'Correção de valor',
+      }),
+      cert,
+    );
+    await expect(validatePedRegEventoXml(subst, { layout: 'nt009-r1' })).resolves.toBeUndefined();
+  });
+
   it('signed substituição (105102) validates against pedRegEvento XSD', async () => {
     const cert = selfSignedCert();
     const xml = buildSubstituicaoXml({
