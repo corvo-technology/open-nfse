@@ -3,6 +3,7 @@ import type { HttpClient } from '../http/client.js';
 import type { DPS } from '../nfse/domain.js';
 import { type EmitOptions, type NfseEmitResult } from '../nfse/emit.js';
 import { JustificativaCancelamento, JustificativaSubstituicao, type TipoAmbienteDps } from '../nfse/enums.js';
+import type { DpsLayout } from '../nfse/layout.js';
 import type { RetryPolicy } from '../retry/policy.js';
 import { type PendingEmission, type PendingEvent, type RetryStore } from '../retry/store.js';
 import { type AutorEvento } from './build-event-xml.js';
@@ -15,6 +16,11 @@ export interface CancelarParams {
     readonly tpAmb?: TipoAmbienteDps;
     readonly verAplic?: string;
     readonly dhEvento?: Date;
+    /**
+     * Leiaute do evento (define `versao` do `pedRegEvento`). `'nt009-r1'` → `1.02`;
+     * `'v1.01'` (default) → `1.01`. Via `NfseClient`, herda `dpsLayout` quando omitido.
+     */
+    readonly layout?: DpsLayout;
     /**
      * Store para persistir pendentes se o POST falhar transitoriamente.
      * Se omitido e o caminho transiente for acionado, lança

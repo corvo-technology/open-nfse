@@ -5933,7 +5933,7 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposCnc_v1.00.xsd"/>
+  <xs:include schemaLocation="tiposCnc_v1.02.xsd"/>
   <xs:element name="CNC" type="TCNC">
     <xs:annotation>
       <xs:documentation>Schema XML Leiaute do arquivo para upload - CNC</xs:documentation>
@@ -5943,7 +5943,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 `,
     },
     {
-        fileName: "DPS_v1.01.xsd",
+        fileName: "DPS_v1.02.xsd",
         contents: `<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            targetNamespace="http://www.sped.fazenda.gov.br/nfse"
@@ -5951,7 +5951,7 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
   <xs:element name="DPS" type="TCDPS">
     <xs:annotation>
       <xs:documentation>Schema XML da Declaração de Prestação de Serviços - DPS</xs:documentation>
@@ -5960,7 +5960,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 </xs:schema>`,
     },
     {
-        fileName: "NFSe_v1.01.xsd",
+        fileName: "NFSe_v1.02.xsd",
         contents: `<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
            xmlns:ds="http://www.w3.org/2000/09/xmldsig#" 
@@ -5969,7 +5969,7 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified" 
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
   <xs:element name="NFSe" type="TCNFSe">
     <xs:annotation>
       <xs:documentation>Schema XML da Nota Fiscal de Serviços Eletrônica - NFS-e</xs:documentation>
@@ -5978,7 +5978,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 </xs:schema>`,
     },
     {
-        fileName: "evento_v1.01.xsd",
+        fileName: "evento_v1.02.xsd",
         contents: `﻿<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
@@ -5987,7 +5987,7 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposEventos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposEventos_v1.02.xsd"/>
   <xs:element name="evento" type="TCEvento">
     <xs:annotation>
       <xs:documentation>Schema XML do Pedido de Registro de Eventos</xs:documentation>
@@ -5996,7 +5996,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 </xs:schema>`,
     },
     {
-        fileName: "pedRegEvento_v1.01.xsd",
+        fileName: "pedRegEvento_v1.02.xsd",
         contents: `﻿<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
@@ -6005,7 +6005,7 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposEventos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposEventos_v1.02.xsd"/>
   <xs:element name="pedRegEvento" type="TCPedRegEvt">
     <xs:annotation>
       <xs:documentation>Schema XML do Pedido de Registro de Eventos</xs:documentation>
@@ -6014,7 +6014,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 </xs:schema>`,
     },
     {
-        fileName: "tiposCnc_v1.00.xsd",
+        fileName: "tiposCnc_v1.02.xsd",
         contents: `﻿<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
@@ -6023,8 +6023,8 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
-  <xs:include schemaLocation="tiposSimples_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
+  <xs:include schemaLocation="tiposSimples_v1.02.xsd"/>
   <!--TIPO COMPLEXO PARA ENDEREÇO UPLOAD DE CONTRIBUINTES -->
   <xs:complexType name="TCEnderContribuinteCNC">
     <xs:sequence>
@@ -6183,11 +6183,11 @@ export const RTC_NT009_R1_SCHEMAS = [
 </xs:schema>`,
     },
     {
-        fileName: "tiposComplexos_v1.01.xsd",
+        fileName: "tiposComplexos_v1.02.xsd",
         contents: `<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.sped.fazenda.gov.br/nfse" xmlns="http://www.sped.fazenda.gov.br/nfse" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	<xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-	<xs:include schemaLocation="tiposSimples_v1.01.xsd"/>
+	<xs:include schemaLocation="tiposSimples_v1.02.xsd"/>
 	<!--TIPO COMPLEXO NFS-e-->
 	<xs:complexType name="TCNFSe">
 		<xs:sequence>
@@ -6320,6 +6320,11 @@ export const RTC_NT009_R1_SCHEMAS = [
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="emitRepres" type="TCEmitRepres" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Grupo de informações do representante do emitente.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="valores" type="TCValoresNFSe">
 				<xs:annotation>
 					<xs:documentation>
@@ -6409,6 +6414,23 @@ export const RTC_NT009_R1_SCHEMAS = [
 					<xs:documentation>E-mail do emitente.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TCEmitRepres">
+		<xs:sequence>
+			<xs:element name="indRepresentacao">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+						<xs:enumeration value="1"/>
+						<xs:enumeration value="2"/>
+						<xs:enumeration value="3"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="CNPJ" type="TSCNPJ"/>
+				<xs:element name="CPF" type="TSCPF"/>
+			</xs:choice>
 		</xs:sequence>
 	</xs:complexType>
 	<!--TIPO COMPLEXO DOS VALORES DA NFS-e-->
@@ -7538,7 +7560,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 					</xs:annotation>
 				</xs:element>
 			</xs:choice>
-			<xs:element name="gAjusteBCLocImoveis" type="TCRTCValoresBCImoveis" minOccurs="0" maxOccurs="1000">
+			<xs:element name="gAjusteBCLocImoveis" type="TCRTCValoresBCImoveis" minOccurs="0" maxOccurs="10">
 				<xs:annotation>
 					<xs:documentation>
 						Grupo de informações relativas a valores de ajuste (dedução/redução) da Base de Cálculo do IBS e da CBS referentes às operações de locação, cessão onerosa ou arrendamento de bens imóveis
@@ -8001,7 +8023,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="trib" type="TCInfoTributacao">
+			<xs:element name="trib" type="TCInfoTributacao" minOccurs="0">
 				<xs:annotation>
 					<xs:documentation>
 						Grupo de informações relacionados aos tributos relacionados ao serviço prestado
@@ -8884,18 +8906,18 @@ export const RTC_NT009_R1_SCHEMAS = [
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="xTpDesconto" type="TSDesc150">
+				<xs:annotation>
+					<xs:documentation>
+						Descrição do tipo do desconto aplicado pelo Condomínio.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="vDesconto" type="TSDec15V2">
 				<xs:annotation>
 					<xs:documentation>
 						Valor do desconto em R$.
 						Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.
-					</xs:documentation>
-				</xs:annotation>
-			</xs:element>
-			<xs:element name="xTpDesconto" type="TSDesc150">
-				<xs:annotation>
-					<xs:documentation>
-						Descrição do tipo do desconto aplicado pelo Condomínio.
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
@@ -9140,7 +9162,7 @@ export const RTC_NT009_R1_SCHEMAS = [
 `,
     },
     {
-        fileName: "tiposEventos_v1.01.xsd",
+        fileName: "tiposEventos_v1.02.xsd",
         contents: `﻿<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
@@ -9149,7 +9171,7 @@ export const RTC_NT009_R1_SCHEMAS = [
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
   <!--TIPO COMPLEXO PARA EVENTO -->
   <xs:complexType name="TCEvento">
     <xs:sequence>
@@ -9199,6 +9221,11 @@ export const RTC_NT009_R1_SCHEMAS = [
           <xs:documentation>Número sequencial do documento gerado por ambiente gerador de DFSe do município</xs:documentation>
         </xs:annotation>
       </xs:element>
+	  <xs:element name="emitRepres" type="TCEmitRepres" minOccurs="0">
+		<xs:annotation>
+			<xs:documentation>Grupo de informações do representante do emitente.</xs:documentation>
+		</xs:annotation>
+	  </xs:element>
       <xs:element name="pedRegEvento" type="TCPedRegEvt">
         <xs:annotation>
           <xs:documentation>Leiaute do pedido de registro do evento gerado pelo autor do evento</xs:documentation>
@@ -9923,17 +9950,17 @@ export const RTC_NT009_R1_SCHEMAS = [
 </xs:schema>`,
     },
     {
-        fileName: "tiposSimples_v1.01.xsd",
+        fileName: "tiposSimples_v1.02.xsd",
         contents: `<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.sped.fazenda.gov.br/nfse" xmlns="http://www.sped.fazenda.gov.br/nfse" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:simpleType name="TVerNFSe">
     <xs:annotation>
-      <xs:documentation>Tipo Versão da NF-e - 1.00|1.01|1.02 (ampliado pela open-nfse; provisório até a Receita publicar o pacote oficial)</xs:documentation>
+      <xs:documentation>1.02</xs:documentation>
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:maxLength value="4"/>
       <xs:whiteSpace value="preserve"/>
-      <xs:pattern value="1\\.00|1\\.01|1\\.02"/>
+      <xs:pattern value="1\\.02"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSString">
@@ -9958,7 +9985,7 @@ export const RTC_NT009_R1_SCHEMAS = [
     <xs:annotation>
       <xs:documentation>
         Informar o identificador precedido do literal "NFS". A regra de formação do identificador de 53 posições da NFS-e é:
-        "NFS" + Cód.Mun.(7) + Amb.Ger.(1) + Tipo de Inscrição Federal(1) + Inscrição Federal(14) + No.NFS-e(13) + AnoMes Emis.(4) + Série DPS(5) + Cód. Aleat.(4) + DV(1)
+        "NFS" + Cód.Mun.(7) + Amb.Ger.(1) + Tipo de Inscrição Federal(1) + Inscrição Federal(14) + No.NFS-e(13) + AnoMes Emis.(4) + série DPS(5) + código alfanumérico aleatório(4)  + DV(1)
       </xs:documentation>
       <xs:appinfo>
         A adoção do CNPJ alfanumérico não demanda ajustes na regra de cálculo do dígito verificador (DV) do "id" da NFS-e, uma vez que o algoritmo atualmente empregado, baseado no módulo 11, permanece plenamente aplicável.
@@ -9968,7 +9995,7 @@ export const RTC_NT009_R1_SCHEMAS = [
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
       <xs:maxLength value="53"/>
-      <xs:pattern value="NFS[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{27}|[0-9]{22}[0-9A-Z]{4}[0-9])"/>
+      <xs:pattern value="NFS[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9]"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSIdDPS">
@@ -10133,7 +10160,7 @@ export const RTC_NT009_R1_SCHEMAS = [
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
       <xs:maxLength value="50"/>
-      <xs:pattern value="[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{27}|[0-9]{22}[0-9A-Z]{4}[0-9])"/>
+      <xs:pattern value="[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9]"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSChaveNFe">
@@ -11490,7 +11517,7 @@ export const RTC_NT009_R1_SCHEMAS = [
       <xs:restriction base="xs:string">
         <xs:whiteSpace value="preserve"/>
         <xs:maxLength value="59"/>
-        <xs:pattern value="PRE[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{33}|[0-9]{22}[0-9A-Z]{4}[0-9]{7})"/>
+        <xs:pattern value="PRE[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9][0-9]{6}"/>
       </xs:restriction>
     </xs:simpleType>
   <xs:simpleType name="TSIdEvento">
@@ -11502,7 +11529,7 @@ export const RTC_NT009_R1_SCHEMAS = [
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
       <xs:maxLength value="62"/>
-      <xs:pattern value="EVT[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{36}|[0-9]{22}[0-9A-Z]{4}[0-9]{10})"/>
+      <xs:pattern value="EVT[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9]{10}"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSCodigoEventoNFSe">
@@ -11527,7 +11554,7 @@ export const RTC_NT009_R1_SCHEMAS = [
     </xs:annotation>
     <xs:restriction base="xs:string">
       <xs:whiteSpace value="preserve"/>
-      <xs:pattern value="[0-9]{8}(1[0-9]{14}|2[0-9A-Z]{14})([0-9]{33}|[0-9]{22}[0-9A-Z]{4}[0-9]{7})"/>
+      <xs:pattern value="[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9]{7}"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TSNumDFe">

@@ -17,7 +17,7 @@ export async function cancelar(httpClient, certificate, retryPolicy, params) {
     // xMotivo é required em CancelarParams, então sempre checa.
     validarTSMotivo(params.xMotivo);
     const isTransient = params.isTransient ?? defaultIsTransient;
-    const xmlPedido = buildCancelamentoXml(params);
+    const xmlPedido = buildCancelamentoXml(params, params.layout !== undefined ? { layout: params.layout } : undefined);
     // Sign up-front so that, if the POST fails transiently, the persisted
     // entry carries genuinely signed XML — `replayPendingEvents` re-POSTs
     // with `xmlJaAssinado: true`, so unsigned XML in the store would be

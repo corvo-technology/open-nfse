@@ -35,27 +35,22 @@ export declare function validateDpsXml(xml: string, options: ValidateDpsXmlOptio
 }): Promise<undefined>;
 /**
  * Valida um XML de pedRegEvento (cancelamento/substituição/etc, 101101/105102/...)
- * contra o schema RTC v1.01. Mesmo contrato de `validateDpsXml`.
+ * contra o schema do leiaute (`options.layout`, default `v1.01`). Mesmo contrato de `validateDpsXml`.
  */
-export declare function validatePedRegEventoXml(xml: string): Promise<undefined>;
-export declare function validatePedRegEventoXml(xml: string, options: {
-    throwOnInvalid: false;
-}): Promise<ValidateDpsXmlResult>;
-export declare function validatePedRegEventoXml(xml: string, options: {
-    throwOnInvalid: true;
-}): Promise<undefined>;
-export declare function validatePedRegEventoXml(xml: string, options: ValidateDpsXmlOptions & {
+export declare function validatePedRegEventoXml(xml: string, options?: ValidateDpsXmlOptions & {
     throwOnInvalid?: true;
 }): Promise<undefined>;
+export declare function validatePedRegEventoXml(xml: string, options: ValidateDpsXmlOptions & {
+    throwOnInvalid: false;
+}): Promise<ValidateDpsXmlResult>;
 /**
  * Valida um XML de `<evento>` (a resposta da Sefin que envelopa o
  * pedRegEvento + metadados de processamento) contra o schema RTC v1.01.
  */
-export declare function validateEventoXml(xml: string): Promise<undefined>;
-export declare function validateEventoXml(xml: string, options: {
+export declare function validateEventoXml(xml: string, options?: ValidateDpsXmlOptions & {
+    throwOnInvalid?: true;
+}): Promise<undefined>;
+export declare function validateEventoXml(xml: string, options: ValidateDpsXmlOptions & {
     throwOnInvalid: false;
 }): Promise<ValidateDpsXmlResult>;
-export declare function validateEventoXml(xml: string, options: {
-    throwOnInvalid: true;
-}): Promise<undefined>;
 //# sourceMappingURL=validate-xml.d.ts.map

@@ -15,13 +15,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..');
 const OUTPUT = join(REPO_ROOT, 'src', 'nfse', '_rtc-schemas.generated.ts');
 
-// One bundle per DPS layout. `v1.01` is the layout in production until 2026-11-30 (NT 004 v2.0);
-// `nt009-r1` is NT 009 release 1 (Produção Restrita bundle 20261124, production on 2026-12-01),
-// emitted as versao="1.02" since Sefin 1.8.0 (2026-12-07). The Receita has not published the full 1.02 XSD yet, so
-// schemas/1.02-prodrest-20261207 is based on 20261124, with TVerNFSe and the NT 009 v1.02 key patterns updated from §2.17 (provisional).
+// One bundle per DPS layout. `v1.01` is the layout in production until 2027-01-01 (NT 004 v2.0);
+// `nt009-r1` is NT 009 release 1, official XSD package v1.02 of 2026-12-08 (schemas/1.02-20261208,
+// files *_v1.02.xsd), emitted as versao="1.02" (DPS and events).
 const BUNDLES = [
   { exportName: 'RTC_V1_01_SCHEMAS', dir: join(REPO_ROOT, 'schemas', '1.01') },
-  { exportName: 'RTC_NT009_R1_SCHEMAS', dir: join(REPO_ROOT, 'schemas', '1.02-prodrest-20261207') },
+  { exportName: 'RTC_NT009_R1_SCHEMAS', dir: join(REPO_ROOT, 'schemas', '1.02-20261208') },
 ];
 
 const renderBundle = ({ exportName, dir }) => {

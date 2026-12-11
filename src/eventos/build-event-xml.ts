@@ -9,6 +9,7 @@ import type {
   TipoAmbienteDps,
   TipoEventoNfse,
 } from '../nfse/enums.js';
+import { DEFAULT_DPS_LAYOUT, type DpsLayout, EVENTO_VERSAO_BY_LAYOUT } from '../nfse/layout.js';
 import { DEFAULT_VER_APLIC } from '../version.js';
 import { ATTR_PREFIX } from '../xml/parser.js';
 import { buildEventoPedidoId } from './event-id.js';
@@ -17,6 +18,11 @@ const NFSE_NS = 'http://www.sped.fazenda.gov.br/nfse';
 
 export interface BuildEventoXmlOptions {
   readonly includeXmlDeclaration?: boolean;
+  /**
+   * Leiaute do evento. Define o atributo `versao` do `pedRegEvento`: `'v1.01'` (default,
+   * produção até 01/01/2027) emite `1.01`; `'nt009-r1'` emite `1.02` (XSD oficial v1.02).
+   */
+  readonly layout?: DpsLayout;
 }
 
 /** Identificação do autor do evento — CNPJ ou CPF (discriminated union). */
@@ -47,7 +53,6 @@ export interface BuildSubstituicaoXmlParams {
 }
 
 const DEFAULT_TP_AMB = '2' as TipoAmbienteDps;
-const VERSAO_EVENTO = '1.01';
 const TIPO_CANCELAMENTO = '101101' as TipoEventoNfse;
 const TIPO_CANCELAMENTO_SUBSTITUICAO = '105102' as TipoEventoNfse;
 
@@ -142,7 +147,7 @@ function renderPedRegEvento(
   const root = {
     pedRegEvento: {
       [`${ATTR_PREFIX}xmlns`]: NFSE_NS,
-      [`${ATTR_PREFIX}versao`]: VERSAO_EVENTO,
+      [`${ATTR_PREFIX}versao`]: EVENTO_VERSAO_BY_LAYOUT[options?.layout ?? DEFAULT_DPS_LAYOUT],
       infPedReg: {
         [`${ATTR_PREFIX}Id`]: Id,
         tpAmb: params.tpAmb ?? DEFAULT_TP_AMB,
