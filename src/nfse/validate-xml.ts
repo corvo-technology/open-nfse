@@ -4,11 +4,11 @@ import {
   RTC_V1_01_SCHEMAS,
   type RtcSchemaFile,
 } from './_rtc-schemas.generated.js';
-import { DEFAULT_DPS_LAYOUT, type DpsLayout } from './layout.js';
+import { DEFAULT_DPS_LAYOUT, DPS_VERSAO_BY_LAYOUT, type DpsLayout } from './layout.js';
 
-const DPS_SCHEMA_FILE = 'DPS_v1.01.xsd';
-const PED_REG_EVENTO_SCHEMA_FILE = 'pedRegEvento_v1.01.xsd';
-const EVENTO_SCHEMA_FILE = 'evento_v1.01.xsd';
+// Os arquivos do pacote oficial v1.02 se chamam `*_v1.02.xsd`; os do v1.01, `*_v1.01.xsd`.
+const schemaFile = (base: 'DPS' | 'pedRegEvento' | 'evento', layout: DpsLayout): string =>
+  `${base}_v${DPS_VERSAO_BY_LAYOUT[layout]}.xsd`;
 
 export interface ValidateDpsXmlOptions {
   /**
@@ -52,61 +52,56 @@ export async function validateDpsXml(
   xml: string,
   options?: ValidateDpsXmlOptions,
 ): Promise<ValidateDpsXmlResult | undefined> {
-  return validateAgainst(xml, DPS_SCHEMA_FILE, 'dps.xml', options);
+  return validateAgainst(xml, 'DPS', 'dps.xml', options);
 }
 
 /**
  * Valida um XML de pedRegEvento (cancelamento/substituição/etc, 101101/105102/...)
- * contra o schema RTC v1.01. Mesmo contrato de `validateDpsXml`.
+ * contra o schema do leiaute (`options.layout`, default `v1.01`). Mesmo contrato de `validateDpsXml`.
  */
-export async function validatePedRegEventoXml(xml: string): Promise<undefined>;
 export async function validatePedRegEventoXml(
   xml: string,
-  options: { throwOnInvalid: false },
+  options?: ValidateDpsXmlOptions & { throwOnInvalid?: true },
+): Promise<undefined>;
+export async function validatePedRegEventoXml(
+  xml: string,
+  options: ValidateDpsXmlOptions & { throwOnInvalid: false },
 ): Promise<ValidateDpsXmlResult>;
-export async function validatePedRegEventoXml(
-  xml: string,
-  options: { throwOnInvalid: true },
-): Promise<undefined>;
-export async function validatePedRegEventoXml(
-  xml: string,
-  options: ValidateDpsXmlOptions & { throwOnInvalid?: true },
-): Promise<undefined>;
 export async function validatePedRegEventoXml(
   xml: string,
   options?: ValidateDpsXmlOptions,
 ): Promise<ValidateDpsXmlResult | undefined> {
-  return validateAgainst(xml, PED_REG_EVENTO_SCHEMA_FILE, 'pedRegEvento.xml', options);
+  return validateAgainst(xml, 'pedRegEvento', 'pedRegEvento.xml', options);
 }
 
 /**
  * Valida um XML de `<evento>` (a resposta da Sefin que envelopa o
  * pedRegEvento + metadados de processamento) contra o schema RTC v1.01.
  */
-export async function validateEventoXml(xml: string): Promise<undefined>;
 export async function validateEventoXml(
   xml: string,
-  options: { throwOnInvalid: false },
-): Promise<ValidateDpsXmlResult>;
-export async function validateEventoXml(
-  xml: string,
-  options: { throwOnInvalid: true },
+  options?: ValidateDpsXmlOptions & { throwOnInvalid?: true },
 ): Promise<undefined>;
+export async function validateEventoXml(
+  xml: string,
+  options: ValidateDpsXmlOptions & { throwOnInvalid: false },
+): Promise<ValidateDpsXmlResult>;
 export async function validateEventoXml(
   xml: string,
   options?: ValidateDpsXmlOptions,
 ): Promise<ValidateDpsXmlResult | undefined> {
-  return validateAgainst(xml, EVENTO_SCHEMA_FILE, 'evento.xml', options);
+  return validateAgainst(xml, 'evento', 'evento.xml', options);
 }
 
 async function validateAgainst(
   xml: string,
-  mainSchemaFile: string,
+  mainSchema: 'DPS' | 'pedRegEvento' | 'evento',
   xmlLabel: string,
   options: ValidateDpsXmlOptions | undefined,
 ): Promise<ValidateDpsXmlResult | undefined> {
   const throwOnInvalid = options?.throwOnInvalid ?? true;
-  const result = await runValidation(xml, mainSchemaFile, xmlLabel, options?.layout);
+  const layout = options?.layout ?? DEFAULT_DPS_LAYOUT;
+  const result = await runValidation(xml, schemaFile(mainSchema, layout), xmlLabel, layout);
 
   if (result.valid) {
     return throwOnInvalid ? undefined : result;
@@ -121,7 +116,7 @@ async function runValidation(
   xml: string,
   mainSchemaFile: string,
   xmlLabel: string,
-  layout: DpsLayout = DEFAULT_DPS_LAYOUT,
+  layout: DpsLayout,
 ): Promise<ValidateDpsXmlResult> {
   const { validateXML } = await import('xmllint-wasm');
 

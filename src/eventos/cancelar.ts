@@ -8,6 +8,7 @@ import {
   JustificativaSubstituicao,
   type TipoAmbienteDps,
 } from '../nfse/enums.js';
+import type { DpsLayout } from '../nfse/layout.js';
 import type { RetryPolicy } from '../retry/policy.js';
 import {
   MissingRetryStoreError,
@@ -34,6 +35,11 @@ export interface CancelarParams {
   readonly tpAmb?: TipoAmbienteDps;
   readonly verAplic?: string;
   readonly dhEvento?: Date;
+  /**
+   * Leiaute do evento (define `versao` do `pedRegEvento`). `'nt009-r1'` → `1.02`;
+   * `'v1.01'` (default) → `1.01`. Via `NfseClient`, herda `dpsLayout` quando omitido.
+   */
+  readonly layout?: DpsLayout;
   /**
    * Store para persistir pendentes se o POST falhar transitoriamente.
    * Se omitido e o caminho transiente for acionado, lança
@@ -74,7 +80,10 @@ export async function cancelar(
 
   const isTransient = params.isTransient ?? defaultIsTransient;
 
-  const xmlPedido = buildCancelamentoXml(params);
+  const xmlPedido = buildCancelamentoXml(
+    params,
+    params.layout !== undefined ? { layout: params.layout } : undefined,
+  );
   // Sign up-front so that, if the POST fails transiently, the persisted
   // entry carries genuinely signed XML — `replayPendingEvents` re-POSTs
   // with `xmlJaAssinado: true`, so unsigned XML in the store would be

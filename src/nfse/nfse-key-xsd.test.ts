@@ -7,7 +7,7 @@ const NT009_KEY = `${LEGACY_KEY.slice(0, 45)}A${LEGACY_KEY.slice(46)}`;
 
 describe('NT 009 v1.02 NFS-e Id schema', () => {
   it('accepts an Id with the four-character alphanumeric code', async () => {
-    const types = RTC_NT009_R1_SCHEMAS.find((file) => file.fileName === 'tiposSimples_v1.01.xsd');
+    const types = RTC_NT009_R1_SCHEMAS.find((file) => file.fileName === 'tiposSimples_v1.02.xsd');
     if (!types) throw new Error('NT 009 simple types schema missing');
 
     const schema = `<?xml version="1.0" encoding="UTF-8"?>
@@ -15,7 +15,7 @@ describe('NT 009 v1.02 NFS-e Id schema', () => {
         xmlns:tns="http://www.sped.fazenda.gov.br/nfse"
         targetNamespace="http://www.sped.fazenda.gov.br/nfse"
         elementFormDefault="qualified">
-        <xs:include schemaLocation="tiposSimples_v1.01.xsd"/>
+        <xs:include schemaLocation="tiposSimples_v1.02.xsd"/>
         <xs:element name="nfseId" type="tns:TSIdNFSe"/>
       </xs:schema>`;
 

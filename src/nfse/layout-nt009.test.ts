@@ -232,3 +232,20 @@ describe('layout nt009-r1 (NT 009 release 1)', () => {
     });
   });
 });
+
+describe('pacote XSD oficial v1.02 (08/12/2026)', () => {
+  it('a DPS nt009-r1 usa os arquivos *_v1.02.xsd e o v1.01 segue nos *_v1.01.xsd', async () => {
+    const { RTC_NT009_R1_SCHEMAS, RTC_V1_01_SCHEMAS } = await import('./_rtc-schemas.generated.js');
+    const nomes = (l: readonly { fileName: string }[]) => l.map((f) => f.fileName);
+    expect(nomes(RTC_NT009_R1_SCHEMAS)).toContain('DPS_v1.02.xsd');
+    expect(nomes(RTC_NT009_R1_SCHEMAS)).not.toContain('DPS_v1.01.xsd');
+    expect(nomes(RTC_V1_01_SCHEMAS)).toContain('DPS_v1.01.xsd');
+    expect(nomes(RTC_V1_01_SCHEMAS)).not.toContain('DPS_v1.02.xsd');
+  });
+
+  it('o XSD oficial só aceita versao="1.02" (1.01 recusado no nt009-r1)', async () => {
+    const xml = buildDpsXml(dps(), nt009).replace('versao="1.02"', 'versao="1.01"');
+    const result = await validateDpsXml(xml, { ...nt009, throwOnInvalid: false });
+    expect(result.valid).toBe(false);
+  });
+});
