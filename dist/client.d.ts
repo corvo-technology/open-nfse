@@ -18,7 +18,7 @@ import { type ParametrosCache } from './parametros-municipais/cache.js';
 import { type ConsultaOptions } from './parametros-municipais/fetch.js';
 import type { ConsultaAliquotasResult, ConsultaBeneficioResult, ConsultaConvenioResult, ConsultaRegimesEspeciaisResult, ConsultaRetencoesResult } from './parametros-municipais/types.js';
 import { type RetryPolicy } from './retry/policy.js';
-import { type RetryStore } from './retry/store.js';
+import { type PendingEmission, type RetryStore } from './retry/store.js';
 export type ReplayItem = {
     readonly id: string;
     readonly status: 'success';
@@ -35,6 +35,18 @@ export type ReplayItem = {
     readonly id: string;
     readonly status: 'failed_permanent';
     readonly error: Error;
+} | {
+    /**
+     * `PENDING_LAYOUT_MISMATCH`: a DPS guardada foi assinada num leiaute diferente do vigente do
+     * cliente (virada para o `nt009-r1`). O XML NÃO foi reenviado e a entrada segue no store.
+     * O chamador deve remontar a DPS (mesmo `Id`/`nDPS`) no leiaute vigente, consultar a Sefin
+     * pelo `Id` antes de reenviar e sobrescrever o pendente (`store.save`) ou descartá-lo.
+     */
+    readonly id: string;
+    readonly status: 'layout_mismatch';
+    readonly pending: PendingEmission;
+    readonly versaoGuardada: string;
+    readonly versaoVigente: string;
 };
 export interface EmitenteConfig {
     /** CNPJ do emitente (14 caracteres sem máscara; alfanumérico maiúsculo aceito — IN RFB nº 2.229/2024). */

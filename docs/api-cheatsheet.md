@@ -234,7 +234,7 @@ Todos os DTOs de domínio (RTC v1.01) em `src/nfse/domain.ts` são reexportados.
 | `EmitLoteResult`              | `{ items: EmitLoteItem[], successCount, failureCount, skippedCount }`                               |
 | `CancelarResult` (discriminated) | `'ok'` \| `'retry_pending'`                                                                     |
 | `SubstituirResult` (discriminated) | `{ status:'ok', novaNfse }` \| `{ status:'retry_pending', pending, error }` — sistema gera o 105102; transiente → RetryStore; sem rollback |
-| `ReplayItem`                  | `'success'` \| `'success_emission'` \| `'still_pending'` \| `'failed_permanent'`                   |
+| `ReplayItem`                  | `'success'` \| `'success_emission'` \| `'still_pending'` \| `'failed_permanent'` \| `'layout_mismatch'` (DPS guardada em outro leiaute: não reenviada) |
 | `PendingEvent` (discriminated)| `kind: 'emission' \| 'cancelamento_simples' \| 'cancelamento_por_substituicao' \| 'rollback_cancelamento'` |
 | `ConsultaAliquotasResult`, `ConsultaBeneficioResult`, `ConsultaConvenioResult`, `ConsultaRegimesEspeciaisResult`, `ConsultaRetencoesResult` | parâmetros municipais normalizados |
 
