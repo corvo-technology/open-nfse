@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **NT 009 release 1** (Produção Restrita desde 20/10/2026; Produção em **01/12/2026**) como leiaute **opt-in**: nada muda para quem não passar `layout`. Até 30/11/2026 a produção segue no leiaute da NT 004 v2.0 (`'v1.01'`, default).
 
+### Added
+
+- Testes do Simples Nacional/MEI no `nt009-r1` validados no XSD oficial v1.02 (`src/nfse/simples-ibscbs-nt009.test.ts`), incluindo a prova de que os campos da release 4 da NT 009 (`opSimpNac=4`, `regApIBSCBSSN`, `cAtvSN`) ainda não existem em XSD publicado. Sem mudança na API da lib.
+
 ### Changed
 
 - **`nt009-r1` passa a usar o pacote XSD oficial v1.02 (08/12/2026)** em `schemas/1.02-20261208/` (arquivos `*_v1.02.xsd`; o bundle provisório `1.02-prodrest-20261207` foi removido). Diferenças relevantes: `TVerNFSe` só aceita `1.02` (DPS, pedRegEvento, evento); `trib` opcional em `valores`; `gAjusteBCLocImoveis` máx. 10; ordem `xTpDesconto`/`vDesconto` invertida (grupo de imóvel/condomínio, ainda não suportado no `nt009-r1`); novo `emitRepres` opcional (só na NFS-e e no `evento` de resposta, não na DPS nem no pedido: não exposto). `validateDpsXml`/`validatePedRegEventoXml`/`validateEventoXml` escolhem os arquivos pelo leiaute.
