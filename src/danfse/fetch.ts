@@ -1,8 +1,6 @@
 import { InvalidChaveAcessoError } from '../errors/validation.js';
 import type { HttpClient } from '../http/client.js';
-
-// TSChaveNFSe (bundle RTC v1.01-20260727): posições 7–20 aceitam alfanumérico.
-const REGEX_CHAVE_ACESSO = /^[0-9]{6}[0-9A-Z]{14}[0-9]{30}$/;
+import { isValidChaveAcesso } from '../nfse/chave-acesso.js';
 
 /**
  * Baixa o DANFSe oficial do ADN para uma chave de acesso. Retorna os bytes
@@ -17,7 +15,7 @@ export async function consultarDanfse(
   httpClient: HttpClient,
   chaveAcesso: string,
 ): Promise<Buffer> {
-  if (!REGEX_CHAVE_ACESSO.test(chaveAcesso)) {
+  if (!isValidChaveAcesso(chaveAcesso)) {
     throw new InvalidChaveAcessoError(chaveAcesso);
   }
   return httpClient.getPdf(`/${chaveAcesso}`);

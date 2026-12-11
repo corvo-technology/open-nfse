@@ -9,6 +9,7 @@ import { gzipBase64Encode } from '../http/encoding.js';
 import { fetchByChave } from './fetch-by-chave.js';
 
 const CHAVE_VALIDA = '21113002200574753000100000000000146726037032711025';
+const CHAVE_NT009 = `${CHAVE_VALIDA.slice(0, 45)}A${CHAVE_VALIDA.slice(46)}`;
 const XML_MOCK = readFileSync(
   join(__dirname, '..', '..', 'specs', 'samples', `${CHAVE_VALIDA}.xml`),
   'utf-8',
@@ -60,6 +61,24 @@ describe('fetchByChave', () => {
     expect(result.dataHoraProcessamento.toISOString()).toBe('2026-04-16T21:42:05.000Z');
     expect(result.nfse.infNFSe.chaveAcesso).toBe(CHAVE_VALIDA);
     expect(result.nfse.infNFSe.emit.xNome).toBe('VOGA LTDA');
+  });
+
+  it('fetches an NT 009 v1.02 key with an alphanumeric random code', async () => {
+    const xml = XML_MOCK.replaceAll(CHAVE_VALIDA, CHAVE_NT009);
+    mockAgent
+      .get('https://sefin.example.test')
+      .intercept({ path: `/SefinNacional/nfse/${CHAVE_NT009}`, method: 'GET' })
+      .reply(200, {
+        tipoAmbiente: 2,
+        versaoAplicativo: '1.0.0',
+        dataHoraProcessamento: '2026-12-08T12:00:00-03:00',
+        chaveAcesso: CHAVE_NT009,
+        nfseXmlGZipB64: gzipBase64Encode(xml),
+      });
+
+    const result = await fetchByChave(httpClient, CHAVE_NT009);
+    expect(result.chaveAcesso).toBe(CHAVE_NT009);
+    expect(result.nfse.infNFSe.chaveAcesso).toBe(CHAVE_NT009);
   });
 
   it('maps tipoAmbiente=1 to TipoAmbiente.Producao', async () => {

@@ -109,6 +109,13 @@ describe('NfseClientFake.fetchByChave', () => {
     ).rejects.toBeInstanceOf(NotFoundError);
   });
 
+  it('accepts the NT 009 v1.02 key shape before looking up the seeded note', async () => {
+    const legacy = '21113002200574753000100000000000146726037032711025';
+    const nt009 = `${legacy.slice(0, 45)}A${legacy.slice(46)}`;
+    const fake = new NfseClientFake();
+    await expect(fake.fetchByChave(nt009)).rejects.toBeInstanceOf(NotFoundError);
+  });
+
   it('throws InvalidChaveAcessoError for malformed chave', async () => {
     const fake = new NfseClientFake();
     await expect(fake.fetchByChave('abc')).rejects.toMatchObject({

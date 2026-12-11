@@ -44,6 +44,9 @@ export declare function validatePedRegEventoXml(xml: string, options: {
 export declare function validatePedRegEventoXml(xml: string, options: {
     throwOnInvalid: true;
 }): Promise<undefined>;
+export declare function validatePedRegEventoXml(xml: string, options: ValidateDpsXmlOptions & {
+    throwOnInvalid?: true;
+}): Promise<undefined>;
 /**
  * Valida um XML de `<evento>` (a resposta da Sefin que envelopa o
  * pedRegEvento + metadados de processamento) contra o schema RTC v1.01.
